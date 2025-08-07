@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farsi Vocabulary Challenge - Chapter 21_Lesson 2</title>
+<style>
+  body {
+    font-family: "Times New Roman", serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 10px;
+  }
+  h1, h2, #vocab-word, #context-section {
+    text-align: center;
+  }
+  h1 {
+    font-weight: bold;
+    font-size: 2.2rem;
+    margin-bottom: 0;
+  }
+  h2 {
+    font-weight: normal;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  #vocab-word {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  #answers {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  .answer-box {
+    color: white;
+    font-family: "Times New Roman", serif;
+    font-size: 1.3rem;
+    padding: 15px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .color-blue {
+    background-color: #2196f3;
+  }
+  .color-orange {
+    background-color: #ff9800;
+  }
+  .color-purple {
+    background-color: #9c27b0;
+  }
+  .answer-box .feedback {
+    margin-left: 15px;
+    font-size: 1.5rem;
+  }
+  #context-section {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  #reveal-btn {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 7px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #farsi-context {
+    filter: blur(5px);
+    font-size: 1.1rem;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    user-select: none;
+    min-height: 55px;
+    margin: 0 auto;
+    max-width: 600px;
+  }
+  #farsi-context.context-clear {
+    filter: none;
+    user-select: text;
+  }
+  #english-context {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+    min-height: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  audio {
+    width: 100%;
+    margin-top: 10px;
+    outline: none;
+  }
+  #navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  button {
+    font-family: "Times New Roman", serif;
+    font-size: 1rem;
+    padding: 10px 18px;
+    cursor: pointer;
+    background-color: #2196f3;
+    border: none;
+    border-radius: 6px;
+    color: white;
+  }
+  button:disabled {
+    background-color: #90caf9;
+    cursor: not-allowed;
+  }
+  #progress-text {
+    font-size: 1rem;
+  }
+  @media (max-width: 480px) {
+    body {
+      margin: 10px;
+    }
+    .answer-box {
+      font-size: 1rem;
+      padding: 12px 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Farsi Vocabulary Challenge</h1>
+<h2>Chapter 21_Lesson 2</h2>
+
+<div id="vocab-word">Loading...</div>
+
+<div id="answers"></div>
+
+<div id="context-section">
+  <button id="reveal-btn">Reveal Context</button>
+  <div id="farsi-context">...</div>
+  <div id="english-context"></div>
+  <audio id="audio-player" controls preload="none">
+    <source src="" type="audio/wav" />
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<div id="navigation">
+  <button id="back-btn">Back</button>
+  <div id="progress-text"></div>
+  <button id="next-btn">Next</button>
+</div>
+
+<script>
+  const totalWords = 24;
+  let currentIndex = 0;
+
+  const vocabData = [
+    {
+      word: "آتی",
+      correct: "future",
+      distractors: ["fertility", "leader"],
+      farsiContext: "در برنامه‌ریزی‌های اقتصادی باید به نیازهای نسل‌های آتی توجه ویژه‌ای شود",
+      englishContext: "In economic planning, special attention must be paid to the needs of future generations.",
+      audio: "01.wav"
+    },
+    {
+      word: "باروَری",
+      correct: "fertility",
+      distractors: ["abortion", "late"],
+      farsiContext: "کاهش نرخ باروری در کشورهای صنعتی نگرانی‌هایی درباره‌ی آینده‌ی جمعیت ایجاد کرده است",
+      englishContext: "The decline in fertility rates in industrial countries has raised concerns about the future population.",
+      audio: "02.wav"
+    },
+    {
+      word: "بَچِّه‌دار شُدَن",
+      correct: "to have children",
+      distractors: ["to wait", "to advertise"],
+      farsiContext: "بسیاری از زوج‌های جوان تصمیم می‌گیرند بچه‌دار شدن را تا رسیدن به ثبات مالی به تعویق بیندازند",
+      englishContext: "Many young couples decide to delay having children until achieving financial stability.",
+      audio: "03.wav"
+    },
+    {
+      word: "بیش اَز حَد",
+      correct: "excessive, too much",
+      distractors: ["special", "accessible"],
+      farsiContext: "مصرف بیش از حد قند و نمک می‌تواند منجر به بیماری‌های قلبی و دیابت شود",
+      englishContext: "Excessive consumption of sugar and salt can lead to heart diseases and diabetes.",
+      audio: "04.wav"
+    },
+    {
+      word: "بِه‌ طُوری ‌کِه",
+      correct: "so that, in a way",
+      distractors: ["deliberate", "available"],
+      farsiContext: "او سخنرانی را به طوری که همه‌ی حضار بتوانند موضوع را درک کنند، ساده و قابل فهم ارائه داد",
+      englishContext: "He presented the speech simply and understandably so that all attendees could grasp the topic.",
+      audio: "05.wav"
+    },
+    {
+      word: "تَبلیغ کَردَن",
+      correct: "to advertise, to promote",
+      distractors: ["to wait", "to have children"],
+      farsiContext: "شرکت برای معرفی محصول جدید خود، در شبکه‌های اجتماعی تبلیغ کردن را آغاز کرده است",
+      englishContext: "The company has started advertising its new product on social networks.",
+      audio: "06.wav"
+    },
+    {
+      word: "تَبلیغات",
+      correct: "propaganda, advertising",
+      distractors: ["fertility", "birth"],
+      farsiContext: "تبلیغات تلویزیونی نقش مهمی در شکل‌گیری ذهنیت مردم نسبت به برندها دارند",
+      englishContext: "Television advertising plays an important role in shaping people's perceptions of brands.",
+      audio: "07.wav"
+    },
+    {
+      word: "جامِعِه‌شِناس",
+      correct: "sociologist",
+      distractors: ["leader", "elderly"],
+      farsiContext: "جامعه‌شناس در تحقیق خود به بررسی تأثیر رسانه‌ها بر رفتار نوجوانان پرداخت",
+      englishContext: "The sociologist studied the influence of media on teenagers' behavior.",
+      audio: "08.wav"
+    },
+    {
+      word: "خاص",
+      correct: "special, specific, peculiar",
+      distractors: ["available", "deliberate"],
+      farsiContext: "این مراسم برای بزرگداشت یک شخصیت فرهنگی خاص برگزار شده بود که تأثیر زیادی بر هنر معاصر داشته است",
+      englishContext: "This ceremony was held to honor a special cultural figure who greatly influenced contemporary art.",
+      audio: "09.wav"
+    },
+    {
+      word: "دَر دَستَرس",
+      correct: "available, accessible",
+      distractors: ["fertility", "generation"],
+      farsiContext: "منابع آموزشی باید برای همه‌ی دانش‌آموزان به صورت رایگان و در دسترس باشد",
+      englishContext: "Educational resources should be free and accessible to all students.",
+      audio: "10.wav"
+    },
+    {
+      word: "دُولَتمَرد",
+      correct: "statesman, politician",
+      distractors: ["leader", "census"],
+      farsiContext: "دولتمردان باید تصمیماتی اتخاذ کنند که منافع بلندمدت کشور را تضمین کند",
+      englishContext: "Statesmen must make decisions that guarantee the country's long-term interests.",
+      audio: "11.wav"
+    },
+    {
+      word: "دیرهِنگام",
+      correct: "late",
+      distractors: ["early", "special"],
+      farsiContext: "واکنش دیرهنگام دولت به بحران اقتصادی باعث افزایش نارضایتی عمومی شد",
+      englishContext: "The government's late response to the economic crisis increased public dissatisfaction.",
+      audio: "12.wav"
+    },
+    {
+      word: "رَهبَر",
+      correct: "leader, head",
+      distractors: ["statesman", "generation"],
+      farsiContext: "رهبر گروه با تصمیم‌گیری‌های هوشمندانه توانست پروژه را با موفقیت به پایان برساند",
+      englishContext: "The group leader successfully completed the project with wise decisions.",
+      audio: "13.wav"
+    },
+    {
+      word: "زاد‌ و‌ وَلَد",
+      correct: "birth, breeding",
+      distractors: ["fertility", "abortion"],
+      farsiContext: "کاهش زاد و ولد در برخی کشورها باعث نگرانی درباره‌ی آینده‌ی نیروی کار شده است",
+      englishContext: "The decline in births in some countries has raised concerns about the future workforce.",
+      audio: "14.wav"
+    },
+    {
+      word: "سالخُوردِگی",
+      correct: "old age",
+      distractors: ["young age", "generation"],
+      farsiContext: "با افزایش سالخوردگی جمعیت، نیاز به خدمات درمانی و مراقبتی بیشتر احساس می‌شود",
+      englishContext: "With the aging population, there is an increased need for medical and caregiving services.",
+      audio: "15.wav"
+    },
+    {
+      word: "سالمَند",
+      correct: "elderly, old",
+      distractors: ["young", "leader"],
+      farsiContext: "سالمندان نیاز به حمایت‌های اجتماعی و روانی بیشتری در دوران بازنشستگی دارند",
+      englishContext: "The elderly need more social and psychological support during retirement.",
+      audio: "16.wav"
+    },
+    {
+      word: "سَرشُماری",
+      correct: "census, head count",
+      distractors: ["population", "generation"],
+      farsiContext: "سرشماری ملی اطلاعات مهمی درباره‌ی ترکیب جمعیتی کشور فراهم می‌کند",
+      englishContext: "The national census provides important information about the country's demographic composition.",
+      audio: "17.wav"
+    },
+    {
+      word: "سِقطِ‌ جَنین",
+      correct: "abortion, miscarriage",
+      distractors: ["birth", "death"],
+      farsiContext: "موضوع سقط جنین یکی از مباحث پیچیده و بحث‌برانگیز در حوزه‌ی حقوق بشر است",
+      englishContext: "The topic of abortion is one of the complex and controversial issues in human rights.",
+      audio: "18.wav"
+    },
+    {
+      word: "صَبر کردن",
+      correct: "to wait",
+      distractors: ["to advertise", "to have children"],
+      farsiContext: "در شرایط سخت زندگی، صبر کردن و امید داشتن می‌تواند به انسان کمک کند تا مسیر را ادامه دهد",
+      englishContext: "In difficult life situations, waiting and having hope can help a person keep going.",
+      audio: "19.wav"
+    },
+    {
+      word: "ضَرورَت",
+      correct: "necessity",
+      distractors: ["option", "choice"],
+      farsiContext: "آموزش مهارت‌های زندگی برای نوجوانان یک ضرورت اجتناب‌ناپذیر در دنیای امروز است",
+      englishContext: "Teaching life skills to teenagers is an unavoidable necessity in today's world.",
+      audio: "20.wav"
+    },
+    {
+      word: "عَمدی",
+      correct: "intentional, deliberate",
+      distractors: ["accidental", "unplanned"],
+      farsiContext: "آسیب وارد شده به آثار تاریخی کاملاً عمدی بوده و باید با عاملان آن برخورد قانونی شود",
+      englishContext: "The damage to historical artifacts was entirely intentional and the perpetrators must be legally dealt with.",
+      audio: "21.wav"
+    },
+    {
+      word: "فَرزَند ‌آوَری",
+      correct: "childbirth",
+      distractors: ["death", "fertility"],
+      farsiContext: "سیاست‌های تشویقی دولت برای افزایش فرزندآوری هنوز نتوانسته تأثیر قابل توجهی داشته باشد",
+      englishContext: "Government incentive policies to increase childbirth have not yet had a significant effect.",
+      audio: "22.wav"
+    },
+    {
+      word: "مَرگ ‌و ‌میر",
+      correct: "mortality, death",
+      distractors: ["birth", "life"],
+      farsiContext: "آمار مرگ و میر ناشی از بیماری‌های قلبی در سال‌های اخیر افزایش یافته است",
+      englishContext: "Mortality rates due to heart diseases have increased in recent years.",
+      audio: "23.wav"
+    },
+    {
+      word: "نَسل",
+      correct: "generation",
+      distractors: ["population", "age"],
+      farsiContext: "نسل جدید با فناوری‌های نوین رشد کرده و دیدگاه متفاوتی نسبت به مسائل اجتماعی دارد",
+      englishContext: "The new generation has grown up with modern technologies and has a different perspective on social issues.",
+      audio: "24.wav"
+    }
+  ];
+
+  // shuffle answers function (mix correct and distractors)
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  const vocabWordElem = document.getElementById("vocab-word");
+  const answersElem = document.getElementById("answers");
+  const farsiContextElem = document.getElementById("farsi-context");
+  const englishContextElem = document.getElementById("english-context");
+  const audioPlayer = document.getElementById("audio-player");
+  const backBtn = document.getElementById("back-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const progressText = document.getElementById("progress-text");
+  const revealBtn = document.getElementById("reveal-btn");
+
+  let currentChances = 0; // track chances per word
+  let answeredCorrectly = false;
+
+  function loadWord(index) {
+    const vocab = vocabData[index];
+    currentChances = 0;
+    answeredCorrectly = false;
+
+    vocabWordElem.textContent = vocab.word;
+
+    // Prepare answer options array
+    let options = [
+      { text: vocab.correct, isCorrect: true },
+      { text: vocab.distractors[0], isCorrect: false },
+      { text: vocab.distractors[1], isCorrect: false },
+    ];
+
+    options = shuffleArray(options);
+
+    // Render answer boxes
+    answersElem.innerHTML = "";
+    const colors = ["color-blue", "color-orange", "color-purple"];
+    options.forEach((option, idx) => {
+      const div = document.createElement("div");
+      div.className = `answer-box ${colors[idx]}`;
+      div.textContent = option.text;
+      div.style.justifyContent = "center";
+      div.dataset.isCorrect = option.isCorrect;
+      div.dataset.index = idx;
+
+      // Clear any previous feedback span
+      let feedbackSpan = document.createElement("span");
+      feedbackSpan.className = "feedback";
+      div.appendChild(feedbackSpan);
+
+      div.addEventListener("click", () => {
+        if (answeredCorrectly) return; // no further clicks after correct answer
+
+        if (div.classList.contains("disabled")) return; // ignore clicks on disabled answers
+
+        currentChances++;
+
+        if (option.isCorrect) {
+          // Correct answer clicked
+          div.querySelector(".feedback").textContent = "✅";
+          answeredCorrectly = true;
+          disableAllExcept(div);
+        } else {
+          // Wrong answer clicked
+          div.querySelector(".feedback").textContent = "❌";
+
+          if (currentChances >= 2) {
+            // Reveal correct answer after second wrong attempt
+            showCorrectAnswer();
+            disableAllExcept(null);
+          } else {
+            // Disable only this wrong choice so user can try again
+            div.classList.add("disabled");
+          }
+        }
+      });
+
+      answersElem.appendChild(div);
+    });
+
+    farsiContextElem.textContent = vocab.farsiContext;
+    farsiContextElem.classList.remove("context-clear");
+    englishContextElem.textContent = "";
+    revealBtn.disabled = false;
+
+    // Load audio
+    audioPlayer.src = vocab.audio;
+    audioPlayer.load();
+
+    // Update navigation buttons and progress
+    progressText.textContent = `Vocabulary ${index + 1} of ${totalWords}`;
+    backBtn.disabled = index === 0;
+    nextBtn.disabled = index === totalWords - 1;
+  }
+
+  function disableAllExcept(exceptDiv) {
+    const answerBoxes = answersElem.querySelectorAll(".answer-box");
+    answerBoxes.forEach(box => {
+      if (box !== exceptDiv) {
+        box.classList.add("disabled");
+      }
+    });
+  }
+
+  function showCorrectAnswer() {
+    const answerBoxes = answersElem.querySelectorAll(".answer-box");
+    answerBoxes.forEach(box => {
+      if (box.dataset.isCorrect === "true") {
+        box.querySelector(".feedback").textContent = "✅";
+      }
+    });
+  }
+
+  revealBtn.addEventListener("click", () => {
+    farsiContextElem.classList.add("context-clear");
+    englishContextElem.textContent = vocabData[currentIndex].englishContext;
+    revealBtn.disabled = true;
+  });
+
+  backBtn.addEventListener("click", () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      loadWord(currentIndex);
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentIndex < totalWords - 1) {
+      currentIndex++;
+      loadWord(currentIndex);
+    }
+  });
+
+  // Initialize
+  loadWord(currentIndex);
+</script>
+
+</body>
+</html>
